@@ -57,13 +57,13 @@ The API health endpoint is `GET /api/health`. ML endpoints are `GET /api/ml/stat
 
 ## Deploy the frontend to Vercel
 
-1. Import the copied project repository into Vercel (do not deploy the original project).
-2. Set **Root Directory** to `frontend`.
-3. Use the Vite defaults: build command `npm run build`, output directory `dist`.
-4. Add `VITE_API_URL` with the Railway public service URL, for example `https://<your-railway-domain>`. Do not include a placeholder in production configuration; use the actual Railway domain only after creating the service. The client adds `/api` to the configured URL when needed.
-5. Redeploy after setting or changing the environment variable.
+1. In Vercel, choose **Add New → Project** and import `Bharath0138/X-sparkFinal` from GitHub.
+2. Keep the project **Root Directory** at the repository root (`.`). The root `vercel.json` installs and builds only the frontend and publishes `frontend/dist`; the Express API remains a separate Railway service.
+3. Click **Deploy**. Vercel will generate the frontend website URL when the deployment completes.
+4. After the backend is deployed to Railway, add `VITE_API_URL` in the Vercel project's **Settings → Environment Variables**, using the Railway public service URL. The client adds `/api` automatically. Do not enter a placeholder or invented production URL.
+5. Redeploy after adding or changing the environment variable.
 
-`frontend/vercel.json` provides SPA fallback routing.
+Until `VITE_API_URL` is configured, the frontend simulation and localStorage features work; ML API actions report that the backend URL is not configured.
 
 ## Deploy the backend to Railway
 

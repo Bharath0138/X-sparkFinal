@@ -2,9 +2,13 @@ const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
 const normalizedApiUrl = configuredApiUrl?.replace(/\/+$/, '');
 const API_BASE = normalizedApiUrl
   ? /\/api$/i.test(normalizedApiUrl) ? normalizedApiUrl : `${normalizedApiUrl}/api`
-  : '/api';
+  : null;
 
 async function request(path, options = {}) {
+  if (!API_BASE) {
+    throw new Error('Backend API URL is not configured. Set VITE_API_URL to your Railway service URL.');
+  }
+
   const response = await fetch(`${API_BASE}${path}`, {
     headers: {
       'Content-Type': 'application/json',
